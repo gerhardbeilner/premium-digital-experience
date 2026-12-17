@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Animations use the `motion` package (`motion/react`); canvas and other browser-only effects run inside `useEffect`. Why: SSR-safe and one animation library.
+- Shared site pieces (header, footer, motion helpers, company data) live in `src/components/site/`; company and contact data come only from `company.ts`. Why: one source for legal and contact details.
