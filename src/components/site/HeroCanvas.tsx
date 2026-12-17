@@ -11,7 +11,7 @@ export function HeroCanvas() {
     if (!ctx) return;
 
     const styles = getComputedStyle(document.documentElement);
-    const palette = ["--primary", "--sky", "--candy", "--mint"].map(
+    const palette = ["--primary", "--primary-glow", "--muted-foreground", "--border"].map(
       (name) => styles.getPropertyValue(name).trim() || "red",
     );
     const base = styles.getPropertyValue("--foreground").trim() || "white";

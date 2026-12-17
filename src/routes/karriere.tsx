@@ -35,19 +35,19 @@ const steps = [
     title: "Bewerbung schicken",
     text: "Ein Lebenslauf und zwei Sätze zu Ihrer Wunschrolle genügen. Ein Anschreiben brauchen wir nicht.",
     card: "bg-sun",
-    tilt: "md:-rotate-2",
+    tilt: "",
   },
   {
     title: "Kennenlernen",
     text: "Wir melden uns persönlich und sprechen über Können, Ziele und was Ihnen im Job wichtig ist.",
     card: "bg-candy",
-    tilt: "md:rotate-1",
+    tilt: "",
   },
   {
     title: "Passende Stelle",
     text: "Wir schlagen Ihnen Stellen vor, die wirklich passen, und begleiten Sie bis zum Vertrag.",
     card: "bg-mint",
-    tilt: "md:-rotate-1",
+    tilt: "",
   },
 ];
 
@@ -65,12 +65,12 @@ function Karriere() {
       <main>
         <section className="relative mx-auto max-w-7xl px-5 pb-20 pt-40 md:px-8 md:pt-48">
           <FloatingShape className="right-[6%] top-36 hidden size-28 lg:block">
-            <div className="size-full rounded-full border-2 border-foreground bg-sky shadow-pop" />
+            <div className="size-full rounded-full border border-border bg-sky shadow-pop" />
           </FloatingShape>
           <FloatingShape className="right-[22%] top-64 hidden size-16 lg:block" delay={0.4}>
             <Star className="size-full fill-sun stroke-foreground stroke-[1.5]" />
           </FloatingShape>
-          <p className="inline-flex -rotate-2 rounded-full border-2 border-foreground bg-card px-4 py-1.5 font-mono text-xs font-medium uppercase tracking-[0.18em]">
+          <p className="inline-flex rounded-md border border-border bg-card px-4 py-1.5 font-mono text-xs font-medium uppercase tracking-[0.18em]">
             Karriere
           </p>
           <h1 className="mt-8 max-w-5xl text-[clamp(3rem,9.5vw,8.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em]">
@@ -110,9 +110,9 @@ function Karriere() {
                 <motion.li
                   whileHover={{ y: -10, rotate: 0 }}
                   transition={spring}
-                  className={`h-full list-none rounded-[2rem] border-2 border-foreground p-8 shadow-pop ${step.card} ${step.tilt}`}
+                  className={`h-full list-none rounded-xl border border-border p-8 shadow-pop ${step.card} ${step.tilt}`}
                 >
-                  <span className="flex size-12 items-center justify-center rounded-full border-2 border-foreground bg-card font-mono text-lg font-medium">
+                  <span className="flex size-12 items-center justify-center rounded-full border border-border bg-card font-mono text-lg font-medium">
                     {i + 1}
                   </span>
                   <h3 className="mt-8 text-3xl font-extrabold tracking-[-0.03em]">{step.title}</h3>
@@ -123,7 +123,7 @@ function Karriere() {
           </ol>
         </section>
 
-        <section className="border-t-2 border-border bg-foreground text-background">
+        <section className="border-t border-border bg-foreground text-background">
           <div className="mx-auto grid max-w-7xl gap-14 px-5 py-28 md:grid-cols-2 md:px-8 md:py-36">
             <Reveal>
               <h2 className="text-5xl font-extrabold leading-[1] tracking-[-0.04em] md:text-7xl">
@@ -145,7 +145,7 @@ function Karriere() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ ...spring, delay: i * 0.08 }}
-                  className="flex items-center gap-5 rounded-2xl border-2 border-background/30 px-6 py-5 text-xl font-semibold md:text-2xl"
+                  className="flex items-center gap-5 rounded-2xl border border-background/20 px-6 py-5 text-xl font-semibold md:text-2xl"
                 >
                   <span className="font-mono text-sm text-sun">0{i + 1}</span>
                   {wish}

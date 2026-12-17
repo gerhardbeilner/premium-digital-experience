@@ -13,7 +13,7 @@ export function Logo() {
   return (
     <span className="inline-flex items-center gap-1.5 font-[family-name:var(--font-heading)] text-xl font-extrabold tracking-tight">
       Die
-      <span className="inline-block -rotate-6 rounded-lg border-2 border-foreground bg-primary px-1.5 text-primary-foreground">
+      <span className="inline-block rounded-md bg-primary px-1.5 text-primary-foreground">
         IT
       </span>
       Jobs
@@ -30,7 +30,7 @@ export function SiteHeader() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ type: "spring", stiffness: 120, damping: 16 }}
-      className="fixed inset-x-0 top-0 z-50 border-b-2 border-border bg-background/85 text-foreground backdrop-blur-xl"
+      className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/85 text-foreground backdrop-blur-xl"
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
         <Link to="/" aria-label="Die IT Jobs Startseite">
@@ -55,7 +55,7 @@ export function SiteHeader() {
         </nav>
         <Link
           to="/karriere"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-foreground bg-sun px-4 py-1.5 text-sm font-semibold transition-transform hover:-translate-y-0.5 hover:-rotate-2"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-primary px-4 py-1.5 text-primary-foreground text-sm font-semibold transition-transform hover:-translate-y-0.5 hover:-rotate-2"
         >
           Jetzt bewerben
           <ArrowUpRight className="size-4" />

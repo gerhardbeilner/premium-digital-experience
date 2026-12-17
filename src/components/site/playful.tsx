@@ -42,7 +42,7 @@ export function FloatingShape({
 /** Round sticker with text running around its edge. */
 export function Sticker({ text, children }: { text: string; children: ReactNode }) {
   return (
-    <span className="relative flex size-36 items-center justify-center rounded-full border-2 border-foreground bg-sun text-foreground shadow-pop">
+    <span className="relative flex size-36 items-center justify-center rounded-full border border-border bg-sun text-foreground shadow-pop">
       <svg viewBox="0 0 100 100" className="sticker-spin absolute inset-0 size-full" aria-hidden="true">
         <defs>
           <path id="sticker-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
@@ -77,4 +77,4 @@ export function ScrollBand({ top, bottom }: { top: string; bottom: string }) {
 }
 
 export const popButton =
-  "inline-flex items-center gap-2 rounded-full border-2 border-foreground px-7 py-4 font-semibold shadow-pop";
+  "inline-flex items-center gap-2 rounded-md border border-border px-7 py-4 font-medium transition-shadow hover:shadow-pop";

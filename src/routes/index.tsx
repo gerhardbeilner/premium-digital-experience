@@ -67,9 +67,9 @@ const services = [
     ],
     cta: "Jetzt bewerben",
     career: true,
-    card: "bg-sky text-background",
-    soft: "text-background/80",
-    tilt: "md:-rotate-1",
+    card: "bg-card text-foreground",
+    soft: "text-muted-foreground",
+    tilt: "",
   },
   {
     tag: "Für Unternehmen",
@@ -82,9 +82,9 @@ const services = [
     ],
     cta: "Position besetzen",
     career: false,
-    card: "bg-candy text-foreground",
+    card: "bg-surface text-foreground",
     soft: "text-foreground/80",
-    tilt: "md:rotate-1",
+    tilt: "",
   },
 ];
 
@@ -118,7 +118,7 @@ const steps = [
 
 function SectionLabel({ index, children }: { index: string; children: string }) {
   return (
-    <p className="inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-card px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.18em] text-foreground">
+    <p className="inline-flex items-center gap-2 border-b border-border pb-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-foreground">
       <span className="text-primary">{index}</span>
       {children}
     </p>
@@ -136,15 +136,15 @@ function Hero() {
       <HeroCanvas />
 
       <FloatingShape className="right-[7%] top-[16%] hidden size-32 lg:block">
-        <div className="size-full rounded-full border-2 border-foreground bg-sky shadow-pop" />
+        <div className="size-full rounded-full border border-border bg-surface shadow-pop" />
       </FloatingShape>
       <FloatingShape className="right-[24%] top-[30%] hidden size-20 lg:block" delay={0.4}>
-        <div className="flex size-full rotate-12 items-center justify-center rounded-2xl border-2 border-foreground bg-mint font-mono text-xl font-medium shadow-pop">
+        <div className="flex size-full rotate-12 items-center justify-center rounded-xl border border-border bg-surface font-mono text-xl font-medium shadow-pop">
           {"{ }"}
         </div>
       </FloatingShape>
       <FloatingShape className="right-[10%] top-[46%] hidden h-14 w-36 lg:block" delay={0.8}>
-        <div className="flex size-full -rotate-6 items-center justify-center rounded-full border-2 border-foreground bg-candy font-mono text-lg font-medium shadow-pop">
+        <div className="flex size-full -rotate-6 items-center justify-center rounded-lg border border-border bg-surface font-mono text-lg font-medium shadow-pop">
           {"</>"}
         </div>
       </FloatingShape>
@@ -158,9 +158,9 @@ function Hero() {
       >
         <motion.p
           initial={{ opacity: 0, scale: 0.6, rotate: -6 }}
-          animate={{ opacity: 1, scale: 1, rotate: -2 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ ...spring, delay: 0.2 }}
-          className="inline-flex items-center gap-2.5 rounded-full border-2 border-foreground bg-card px-4 py-1.5 font-mono text-xs font-medium uppercase tracking-[0.18em]"
+          className="inline-flex items-center gap-2.5 border-b border-border pb-3 font-mono text-xs font-medium uppercase tracking-[0.18em]"
         >
           <span className="relative flex size-2.5">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-70" />
@@ -172,9 +172,9 @@ function Hero() {
         <h1 className="mt-8 text-[clamp(3rem,10.5vw,9.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em]">
           <motion.span
             initial={{ scale: 0, rotate: -14 }}
-            animate={{ scale: 1, rotate: -3 }}
+            animate={{ scale: 1, rotate: 0 }}
             transition={{ ...spring, delay: 0.35 }}
-            className="mb-2 mr-[0.2em] inline-block origin-left rounded-[0.22em] border-2 border-foreground bg-sun px-[0.18em] pb-[0.06em] shadow-pop"
+            className="mb-2 mr-[0.2em] inline-block origin-left"
           >
             IT-Jobs,
           </motion.span>
@@ -220,7 +220,7 @@ function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, y: [0, 10, 0] }}
         transition={{ opacity: { delay: 1.6 }, y: { repeat: Infinity, duration: 1.8 } }}
-        className="absolute bottom-8 left-1/2 flex size-11 -translate-x-1/2 items-center justify-center rounded-full border-2 border-foreground bg-card"
+        className="absolute bottom-8 left-1/2 flex size-11 -translate-x-1/2 items-center justify-center rounded-full border border-border bg-card"
       >
         <ArrowDown className="size-5" />
       </motion.a>
@@ -232,7 +232,7 @@ function Marquee() {
   const items = [...tech, ...tech];
   return (
     <div
-      className="-rotate-1 scale-105 overflow-hidden border-y-2 border-border bg-sun py-5"
+      className="overflow-hidden border-y border-border bg-surface py-5"
       aria-hidden="true"
     >
       <div className="marquee-track">
@@ -265,10 +265,10 @@ function Services() {
           <Reveal key={s.tag} delay={i * 0.12}>
             <motion.div whileHover={{ y: -8, rotate: 0 }} transition={spring} className={`h-full ${s.tilt}`}>
               <SpotlightCard
-                className={`group h-full overflow-hidden rounded-[2rem] border-2 border-foreground p-8 shadow-pop md:p-12 ${s.card}`}
+                className={`group h-full overflow-hidden rounded-xl border border-border p-8 shadow-pop md:p-12 ${s.card}`}
               >
                 <div className="relative">
-                  <p className="inline-block rounded-full border-2 border-current px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.18em]">
+                  <p className="inline-block rounded-full border border-current/20 px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.18em]">
                     {s.tag}
                   </p>
                   <h3 className="mt-6 text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] md:text-6xl">
@@ -286,7 +286,7 @@ function Services() {
                   {s.career ? (
                     <Link
                       to="/karriere"
-                      className="mt-10 inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-sun px-6 py-3 font-semibold text-foreground transition-transform hover:-rotate-2 hover:scale-105"
+                      className="mt-10 inline-flex items-center gap-2 rounded-full border border-border bg-foreground px-6 py-3 font-semibold text-background transition-transform hover:-rotate-2 hover:scale-105"
                     >
                       {s.cta}
                       <ArrowUpRight className="size-5" />
@@ -294,7 +294,7 @@ function Services() {
                   ) : (
                     <a
                       href={mailto}
-                      className="mt-10 inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-card px-6 py-3 font-semibold text-foreground transition-transform hover:rotate-2 hover:scale-105"
+                      className="mt-10 inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 font-semibold text-foreground transition-transform hover:rotate-2 hover:scale-105"
                     >
                       {s.cta}
                       <ArrowUpRight className="size-5" />
@@ -333,7 +333,7 @@ function Focus() {
           <span className="font-display font-normal italic text-primary">aus.</span>
         </h2>
       </Reveal>
-      <ul className="mt-16 border-t-2 border-border">
+      <ul className="mt-16 border-t border-border">
         {focus.map((f, i) => (
           <motion.li
             key={f.name}
@@ -341,7 +341,7 @@ function Focus() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ ...spring, delay: i * 0.06 }}
-            className="group relative overflow-hidden border-b-2 border-border"
+            className="group relative overflow-hidden border-b border-border"
           >
             <span
               className={`absolute inset-0 origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100 ${f.fill}`}
@@ -369,7 +369,7 @@ function Process() {
   const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 22 });
 
   return (
-    <section id="ablauf" className="border-y-2 border-border bg-mint">
+    <section id="ablauf" className="border-y border-border bg-mint">
       <div className="mx-auto grid max-w-7xl gap-16 px-5 py-28 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:px-8 md:py-40">
         <div className="md:sticky md:top-32 md:self-start">
           <Reveal>
@@ -397,9 +397,9 @@ function Process() {
                 whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
                 viewport={{ margin: "-30% 0px -30% 0px" }}
                 transition={spring}
-                className="relative rounded-[2rem] border-2 border-foreground bg-card p-7 shadow-pop md:p-10"
+                className="relative rounded-xl border border-border bg-card p-7 shadow-pop md:p-10"
               >
-                <span className="absolute -left-12 top-9 flex size-7 -translate-x-[calc(50%-0.875rem)] items-center justify-center rounded-full border-2 border-foreground bg-sun font-mono text-xs font-medium md:-left-16">
+                <span className="absolute -left-12 top-9 flex size-7 -translate-x-[calc(50%-0.875rem)] items-center justify-center rounded-full border border-border bg-sun font-mono text-xs font-medium md:-left-16">
                   {i + 1}
                 </span>
                 <span className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-primary">
@@ -453,7 +453,7 @@ function Contact() {
     <section
       id="kontakt"
       ref={ref}
-      className="relative overflow-hidden border-t-2 border-border bg-primary text-primary-foreground"
+      className="relative overflow-hidden border-t border-border bg-foreground text-background"
     >
       <div className="relative mx-auto flex max-w-7xl flex-col items-center px-5 py-32 text-center md:px-8 md:py-44">
         <SectionLabel index="04">Kontakt</SectionLabel>
