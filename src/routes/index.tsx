@@ -200,7 +200,7 @@ function Hero() {
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <motion.div whileHover={{ scale: 1.05, rotate: -2 }} whileTap={{ scale: 0.95 }} transition={spring}>
-              <Link to="/karriere" className={`${popButton} bg-primary text-primary-foreground`}>
+              <Link to="/bewerbung" className={`${popButton} bg-primary text-primary-foreground`}>
                 Jetzt bewerben
                 <ArrowUpRight className="size-5" />
               </Link>
@@ -285,7 +285,7 @@ function Services() {
                   </ul>
                   {s.career ? (
                     <Link
-                      to="/karriere"
+                      to="/bewerbung"
                       className="mt-10 inline-flex items-center gap-2 rounded-full border border-border bg-foreground px-6 py-3 font-semibold text-background transition-transform hover:-rotate-2 hover:scale-105"
                     >
                       {s.cta}

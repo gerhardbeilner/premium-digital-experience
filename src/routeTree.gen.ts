@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BewerbungRouteImport } from './routes/bewerbung'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as KarriereRouteImport } from './routes/karriere'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BewerbungRoute = BewerbungRouteImport.update({
+  id: '/bewerbung',
+  path: '/bewerbung',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImpressumRoute = ImpressumRouteImport.update({
@@ -31,30 +37,34 @@ const KarriereRoute = KarriereRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bewerbung': typeof BewerbungRoute
   '/impressum': typeof ImpressumRoute
   '/karriere': typeof KarriereRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bewerbung': typeof BewerbungRoute
   '/impressum': typeof ImpressumRoute
   '/karriere': typeof KarriereRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bewerbung': typeof BewerbungRoute
   '/impressum': typeof ImpressumRoute
   '/karriere': typeof KarriereRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/impressum' | '/karriere'
+  fullPaths: '/' | '/bewerbung' | '/impressum' | '/karriere'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/impressum' | '/karriere'
-  id: '__root__' | '/' | '/impressum' | '/karriere'
+  to: '/' | '/bewerbung' | '/impressum' | '/karriere'
+  id: '__root__' | '/' | '/bewerbung' | '/impressum' | '/karriere'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BewerbungRoute: typeof BewerbungRoute
   ImpressumRoute: typeof ImpressumRoute
   KarriereRoute: typeof KarriereRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bewerbung': {
+      id: '/bewerbung'
+      path: '/bewerbung'
+      fullPath: '/bewerbung'
+      preLoaderRoute: typeof BewerbungRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/impressum': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BewerbungRoute: BewerbungRoute,
   ImpressumRoute: ImpressumRoute,
   KarriereRoute: KarriereRoute,
 }

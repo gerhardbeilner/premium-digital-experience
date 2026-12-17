@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ArrowUpRight, Star } from "lucide-react";
 import { applyMailto, company } from "@/components/site/company";
@@ -91,10 +91,10 @@ function Karriere() {
               Bewerben Sie sich einmal bei uns – wir suchen die Stelle, die zu Ihnen passt.
               Unkompliziert und persönlich.
             </p>
-            <Magnetic href={applyMailto} className={`${popButton} bg-primary text-primary-foreground`}>
-              Jetzt per E-Mail bewerben
+            <Link to="/bewerbung" className={`${popButton} bg-primary text-primary-foreground`}>
+              Jetzt bewerben
               <ArrowUpRight className="size-5" />
-            </Magnetic>
+            </Link>
           </motion.div>
         </section>
 

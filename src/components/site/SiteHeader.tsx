@@ -54,7 +54,7 @@ export function SiteHeader() {
           </Link>
         </nav>
         <Link
-          to="/karriere"
+          to="/bewerbung"
           className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-primary px-4 py-1.5 text-primary-foreground text-sm font-semibold transition-transform hover:-translate-y-0.5 hover:-rotate-2"
         >
           Jetzt bewerben

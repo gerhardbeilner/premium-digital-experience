@@ -32,3 +32,5 @@ use the editor.
 ## Project rules
 - Animations use the `motion` package (`motion/react`); canvas and other browser-only effects run inside `useEffect`. Why: SSR-safe and one animation library.
 - Shared site pieces (header, footer, motion helpers, company data) live in `src/components/site/`; company and contact data come only from `company.ts`. Why: one source for legal and contact details.
+
+- Applications use Lovable Cloud with server-validated writes; applicant data and CV storage are private, with no visitor read policies. Why: protect applicant information.
