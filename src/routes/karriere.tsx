@@ -14,12 +14,12 @@ export const Route = createFileRoute("/karriere")({
       {
         name: "description",
         content:
-          "Jetzt bei Die IT Jobs bewerben: Lebenslauf schicken, persönlich kennenlernen, passende IT-Stelle finden.",
+          "Jetzt bei der IT-4-red. GmbH bewerben: Lebenslauf schicken und unser Team persönlich kennenlernen.",
       },
       { property: "og:title", content: "Karriere – Die IT Jobs" },
       {
         property: "og:description",
-        content: "Lebenslauf schicken, persönlich kennenlernen, passende IT-Stelle finden.",
+        content: "Bewerben Sie sich direkt für unser eigenes IT-Team.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -44,8 +44,8 @@ const steps = [
     tilt: "",
   },
   {
-    title: "Passende Stelle",
-    text: "Wir schlagen Ihnen Stellen vor, die wirklich passen, und begleiten Sie bis zum Vertrag.",
+    title: "Unser Team",
+    text: "Wir besprechen eine passende Aufgabe in unserem Team und die nächsten Schritte Ihrer Bewerbung.",
     card: "bg-mint",
     tilt: "",
   },
@@ -88,8 +88,8 @@ function Karriere() {
             className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
           >
             <p className="max-w-lg text-lg leading-relaxed text-muted-foreground md:text-xl">
-              Bewerben Sie sich einmal bei uns – wir suchen die Stelle, die zu Ihnen passt.
-              Unkompliziert und persönlich.
+              Wir suchen Mitarbeiter für unser eigenes IT-Team. Bewerben Sie sich direkt bei uns –
+              unkompliziert und persönlich.
             </p>
             <Link to="/bewerbung" className={`${popButton} bg-primary text-primary-foreground`}>
               Jetzt bewerben

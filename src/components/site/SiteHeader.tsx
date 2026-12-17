@@ -3,7 +3,7 @@ import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 
 const nav = [
-  { hash: "leistungen", label: "Leistungen" },
+  { hash: "leistungen", label: "Arbeiten bei uns" },
   { hash: "schwerpunkte", label: "Schwerpunkte" },
   { hash: "ablauf", label: "Ablauf" },
   { hash: "kontakt", label: "Kontakt" },

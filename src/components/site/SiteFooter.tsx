@@ -10,7 +10,7 @@ export function SiteFooter() {
             Die <span className="text-sun">IT</span> Jobs
           </p>
           <p className="mt-4 max-w-xs text-sm text-background/70">
-            IT-Fachkräfte und Unternehmen, die zueinander passen. Ein Angebot der {company.name}.
+            Wir suchen IT-Mitarbeiter für unser eigenes Team bei der {company.name}.
           </p>
         </div>
         <address className="text-sm not-italic leading-relaxed text-background/70">

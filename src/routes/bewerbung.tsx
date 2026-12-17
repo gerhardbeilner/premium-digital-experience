@@ -67,7 +67,6 @@ function Bewerbung() {
                   <label className="block text-sm font-semibold" htmlFor="phone">Telefon (optional)<input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={50} className={inputClass} /></label>
                 </div>
                 <label className="block text-sm font-semibold" htmlFor="desired-role">Wunschrolle *<input id="desired-role" name="desired_role" required minLength={2} maxLength={200} placeholder="Zum Beispiel Softwareentwicklung" className={inputClass} /></label>
-                <label className="block text-sm font-semibold" htmlFor="message">Ihre Nachricht (optional)<textarea id="message" name="message" rows={4} maxLength={5000} placeholder="Schwerpunkte, Starttermin oder Remote-Wunsch" className={`${inputClass} resize-y`} /></label>
                 <div>
                   <label className="block text-sm font-semibold" htmlFor="cv">Lebenslauf (optional)</label>
                   <input id="cv" name="cv" type="file" accept="application/pdf,.pdf" aria-describedby="cv-help" className={`${inputClass} file:mr-4 file:rounded-lg file:border-0 file:bg-secondary file:px-3 file:py-2 file:text-foreground`} />

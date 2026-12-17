@@ -20,16 +20,16 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Die IT Jobs – IT-Jobs und IT-Fachkräfte aus Hamburg" },
+      { title: "Die IT Jobs – Karriere bei IT-4-red. GmbH" },
       {
         name: "description",
         content:
-          "Die IT Jobs bringt IT-Fachkräfte und Unternehmen zusammen – persönlich, schnell und mit technischem Verständnis. Aus Hamburg.",
+          "Wir suchen IT-Mitarbeiter für unser eigenes Team bei der IT-4-red. GmbH in Hamburg. Bewerben Sie sich direkt bei uns.",
       },
-      { property: "og:title", content: "Die IT Jobs – IT-Jobs und IT-Fachkräfte aus Hamburg" },
+      { property: "og:title", content: "Die IT Jobs – Karriere bei IT-4-red. GmbH" },
       {
         property: "og:description",
-        content: "IT-Jobs, die richtig gut passen. Für Fachkräfte und Unternehmen.",
+        content: "Ihre nächste IT-Aufgabe in unserem Team. Bewerben Sie sich bei der IT-4-red. GmbH.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -59,33 +59,18 @@ const services = [
   {
     tag: "Für IT-Fachkräfte",
     title: "Ein Job, der zu Ihnen passt.",
-    text: "Wir hören erst zu und schlagen dann vor: Stellen, die zu Ihrem Können, Ihren Zielen und Ihrem Leben passen.",
+    text: "Wir suchen IT-Mitarbeiter für unser eigenes Team. Erzählen Sie uns, was Sie können und welche Aufgabe Sie bei uns übernehmen möchten.",
     points: [
-      "Persönliche Beratung statt Massenpost",
+      "Direkte Bewerbung bei uns",
       "Ehrliche Einblicke in Team und Technik",
-      "Begleitung bis zum Vertrag",
+      "Persönliches Kennenlernen",
     ],
     cta: "Jetzt bewerben",
-    career: true,
     card: "bg-card text-foreground",
     soft: "text-muted-foreground",
     tilt: "",
   },
-  {
-    tag: "Für Unternehmen",
-    title: "Die richtigen Leute für Ihre IT.",
-    text: "Sie beschreiben die Aufgabe, wir finden die Menschen dafür – fest angestellt oder für ein Projekt.",
-    points: [
-      "Festanstellung und Projektbesetzung",
-      "Vorauswahl mit technischem Verständnis",
-      "Wenige, wirklich passende Profile",
-    ],
-    cta: "Position besetzen",
-    career: false,
-    card: "bg-surface text-foreground",
-    soft: "text-foreground/80",
-    tilt: "",
-  },
+
 ];
 
 const focus = [
@@ -103,12 +88,12 @@ const steps = [
     text: "Wir hören zu: Rolle, Team, Technik – und was Ihnen wirklich wichtig ist.",
   },
   {
-    title: "Suche & Ansprache",
-    text: "Wir sprechen gezielt Menschen an, die fachlich und persönlich passen.",
+    title: "Ihre Bewerbung",
+    text: "Wir schauen uns Ihre Erfahrung und Ihre Wunschrolle an – für eine Aufgabe in unserem eigenen Team.",
   },
   {
-    title: "Vorstellung",
-    text: "Sie erhalten wenige, geprüfte Profile statt eines Stapels Lebensläufe.",
+    title: "Gemeinsam sprechen",
+    text: "Wir besprechen die Aufgabe und lernen uns persönlich kennen.",
   },
   {
     title: "Start",
@@ -166,7 +151,7 @@ function Hero() {
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-70" />
             <span className="relative inline-flex size-2.5 rounded-full bg-primary" />
           </span>
-          IT-Personalvermittlung · Hamburg
+          IT-Karriere · Hamburg
         </motion.p>
 
         <h1 className="mt-8 text-[clamp(3rem,10.5vw,9.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em]">
@@ -195,8 +180,8 @@ function Hero() {
           className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
         >
           <p className="max-w-md text-lg leading-relaxed text-muted-foreground md:text-xl">
-            Die IT Jobs bringt IT-Fachkräfte und Unternehmen zusammen – persönlich, schnell und mit
-            echtem Verständnis für Technik.
+            Wir suchen IT-Mitarbeiter für unser eigenes Team bei der IT-4-red. GmbH.
+            Lernen Sie uns kennen und bewerben Sie sich direkt bei uns.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <motion.div whileHover={{ scale: 1.05, rotate: -2 }} whileTap={{ scale: 0.95 }} transition={spring}>
@@ -207,7 +192,7 @@ function Hero() {
             </motion.div>
             <motion.div whileHover={{ scale: 1.05, rotate: 2 }} whileTap={{ scale: 0.95 }} transition={spring}>
               <a href="#kontakt" className={`${popButton} bg-card`}>
-                Talente finden
+                Kontakt aufnehmen
               </a>
             </motion.div>
           </div>
@@ -254,13 +239,13 @@ function Services() {
   return (
     <section id="leistungen" className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-40">
       <Reveal>
-        <SectionLabel index="01">Leistungen</SectionLabel>
+        <SectionLabel index="01">Arbeiten bei uns</SectionLabel>
         <h2 className="mt-6 max-w-4xl text-5xl font-extrabold leading-[1] tracking-[-0.04em] md:text-7xl">
-          Zwei Seiten, <span className="font-display font-normal italic text-primary">ein</span>{" "}
-          Ziel.
+          Ihre Zukunft in <span className="font-display font-normal italic text-primary">unserem</span>{" "}
+          Team.
         </h2>
       </Reveal>
-      <div className="mt-16 grid gap-8 md:grid-cols-2">
+      <div className="mt-16 grid max-w-4xl gap-8">
         {services.map((s, i) => (
           <Reveal key={s.tag} delay={i * 0.12}>
             <motion.div whileHover={{ y: -8, rotate: 0 }} transition={spring} className={`h-full ${s.tilt}`}>
@@ -283,23 +268,13 @@ function Services() {
                       </li>
                     ))}
                   </ul>
-                  {s.career ? (
-                    <Link
-                      to="/bewerbung"
-                      className="mt-10 inline-flex items-center gap-2 rounded-full border border-border bg-foreground px-6 py-3 font-semibold text-background transition-transform hover:-rotate-2 hover:scale-105"
-                    >
-                      {s.cta}
-                      <ArrowUpRight className="size-5" />
-                    </Link>
-                  ) : (
-                    <a
-                      href={mailto}
-                      className="mt-10 inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 font-semibold text-foreground transition-transform hover:rotate-2 hover:scale-105"
-                    >
-                      {s.cta}
-                      <ArrowUpRight className="size-5" />
-                    </a>
-                  )}
+                  <Link
+                    to="/bewerbung"
+                    className="mt-10 inline-flex items-center gap-2 rounded-full border border-border bg-foreground px-6 py-3 font-semibold text-background transition-transform hover:-rotate-2 hover:scale-105"
+                  >
+                    {s.cta}
+                    <ArrowUpRight className="size-5" />
+                  </Link>
                 </div>
               </SpotlightCard>
             </motion.div>
@@ -375,8 +350,8 @@ function Process() {
           <Reveal>
             <SectionLabel index="03">Ablauf</SectionLabel>
             <h2 className="mt-6 text-5xl font-extrabold leading-[1] tracking-[-0.04em] md:text-7xl">
-              In vier Schritten zum{" "}
-              <span className="font-display font-normal italic">Treffer.</span>
+              In vier Schritten in unser{" "}
+              <span className="font-display font-normal italic">Team.</span>
             </h2>
             <p className="mt-6 max-w-sm text-lg leading-relaxed text-foreground/80">
               Klar, persönlich und ohne Umwege – vom ersten Gespräch bis zum ersten Arbeitstag.
